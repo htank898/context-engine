@@ -1,0 +1,62 @@
+{
+  "name": "agent-memory",
+  "version": "0.1.1",
+  "description": "Hooks and a skill that keep an agent reminded of its memories and thoughts, stored privately in the project's .context folder",
+  "license": "MIT",
+  "homepage": "https://github.com/htank898/context-engineering-tools/tree/main/context-engine/parts/agent-memory",
+  "repository": "https://github.com/htank898/context-engineering-tools",
+  "author": {
+    "name": "Harrison"
+  },
+  "keywords": [
+    "memory",
+    "context",
+    "notes",
+    "habits",
+    "hooks"
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/memory_hook.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/memory_hook.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/memory_hook.py"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

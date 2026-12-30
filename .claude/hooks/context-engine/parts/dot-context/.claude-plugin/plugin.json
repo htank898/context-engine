@@ -1,0 +1,84 @@
+{
+  "name": "dot-context",
+  "version": "0.1.0",
+  "description": "Converts every document in a folder into Open Knowledge Format, in a .context folder that hooks keep current and structured correctly",
+  "license": "MIT",
+  "homepage": "https://github.com/htank898/context-engineering-tools/tree/main/context-engine/parts/dot-context",
+  "repository": "https://github.com/htank898/context-engineering-tools",
+  "author": {
+    "name": "Harrison"
+  },
+  "keywords": [
+    "open-knowledge-format",
+    "okf",
+    "markdown",
+    "documents",
+    "context",
+    "hooks"
+  ],
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/hook.py"
+            ],
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/hook.py"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/hook.py"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/hook.py"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

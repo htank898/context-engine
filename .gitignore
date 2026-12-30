@@ -1,0 +1,5 @@
+# Made from the project by context-engine
+.context/
+
+__pycache__/
+.DS_Store
