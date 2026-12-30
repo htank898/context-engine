@@ -1,4 +1,4 @@
-"""Find the Markdown copy of a Word file, PDF or similar in the .context folder that the dot-context plugin keeps."""
+"""Find the Markdown copy of a Word file, PDF or similar in the .context folder that the open-knowledge plugin keeps."""
 from __future__ import annotations
 
 import json

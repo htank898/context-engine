@@ -99,7 +99,7 @@ def write_copy(source, copy, source_digest):
     if source.suffix.lower() in (".md", ".markdown"):
         content = _move_links(content, source.parent, copy.parent)
     text = (f"> Readable copy of `{source.name}`. Change the original, not this copy: "
-            f"dot-context writes it again.\n\n{content.strip()}\n")
+            f"open-knowledge writes it again.\n\n{content.strip()}\n")
     text = text.encode("utf-8", "replace").decode("utf-8")
     # The same contents again, so what the frontmatter says about them still holds.
     front = split(files.read(copy))[0] if is_current(copy, source_digest) else ""

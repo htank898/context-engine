@@ -19,7 +19,7 @@ SECRET_FILES = ["*.pem", "*.key", "*.p12", "*.pfx", "*.jks", "*.keystore", "*.kd
 NOTES = {"secret": "Looks like it holds secrets, so it was not read.", "binary": "Not a text file. Not read."}
 CLOUD_NOTE = "Only in the cloud, not downloaded to this computer. Not read."
 STATE_DIR = ".recursive-research"
-PAGES_DIR = "recursive-research"  # in .context, where the dot-context plugin leaves it alone
+PAGES_DIR = "recursive-research"  # in .context, where the open-knowledge plugin leaves it alone
 
 
 @dataclass
@@ -62,7 +62,7 @@ def scan(root, download=False):
 def pages(root):
     """Where the copies of the READMEs go: this tool's own part of the .context folder. None if there is no place.
 
-    An app would upload a new .context folder, so in a synced folder there are copies only once dot-context has
+    An app would upload a new .context folder, so in a synced folder there are copies only once open-knowledge has
     made its folder, which it keeps outside."""
     context = documents.context(root)
     if context:

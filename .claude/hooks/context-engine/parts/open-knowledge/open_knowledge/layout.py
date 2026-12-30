@@ -9,6 +9,8 @@ from pathlib import Path
 
 from . import files
 
+# This tool was called dot-context. Its names on disk stay, here and in the marker on each copy, because projects have them
+# already and recursive-research finds the copies by them.
 STATE_DIR = ".dot-context"
 CONTEXT_DIR = ".context"
 # In the context folder, but kept by other plugins: an agent's own notes (agent-memory), and the READMEs that Claude writes.

@@ -286,7 +286,7 @@ def plan(root, download):
 def without_copy(folders):
     count = sum(f.note == documents.NO_COPY for folder in folders for f in folder.files)
     return count and (f"{count} documents, such as Word files and PDFs, have no current Markdown copy, so they are "
-                      "listed but not read. The dot-context plugin makes the copies, except of scans and damaged files.")
+                      "listed but not read. The open-knowledge plugin makes the copies, except of scans and damaged files.")
 
 
 def clean(root):

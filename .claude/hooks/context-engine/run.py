@@ -2,7 +2,7 @@
 """Run the parts of context-engine one after another for one hook event, and give Claude Code one answer.
 
 Claude Code starts the hooks of an event all at once. The parts build on each other, so this runs them in order:
-guard records what changed, dot-context updates the copies, recursive-research describes what changed, and agent-memory
+guard records what changed, open-knowledge updates the copies, recursive-research describes what changed, and agent-memory
 comes last. Each part declares its hooks in its own .claude-plugin/plugin.json.
 
 It runs as a plugin, or from .claude/hooks/context-engine in a project."""
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ORDER = ("guard", "dot-context", "recursive-research", "agent-memory")
+ORDER = ("guard", "open-knowledge", "recursive-research", "agent-memory")
 ROOT = "${CLAUDE_PLUGIN_ROOT}"
 STRICTEST = ("deny", "defer", "ask", "allow")
 MAX_CONTEXT = 9_500  # Claude Code moves a longer text to a file, and Claude sees only its start
@@ -107,6 +107,8 @@ def read_settings():
         path = folder / "context-engine.json"
         try:
             given = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            if isinstance(given, dict) and "dot-context" in given:  # what open-knowledge was called
+                given.setdefault("open-knowledge", given.pop("dot-context"))
             if not isinstance(given, dict) or not all(isinstance(given.get(p, {}), dict) for p in ORDER) \
                     or not isinstance(given.get("off", []), list):
                 raise ValueError('it needs {"off": [part names], "part name": {settings}}')
@@ -117,6 +119,8 @@ def read_settings():
     mine, theirs = found
     settings = {p: {**mine.get(p, {}), **(theirs.get(p, {}) if p != "guard" else {})} for p in ORDER}
     settings["off"] = [*mine.get("off", []), *(p for p in theirs.get("off", []) if p != "guard")]
+    if "dot-context" in settings["off"]:
+        settings["off"].append("open-knowledge")
     return settings, warnings
 
 

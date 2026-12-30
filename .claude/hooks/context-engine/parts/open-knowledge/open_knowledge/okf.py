@@ -11,7 +11,8 @@ from urllib.parse import quote
 from . import VERSION, convert, files
 
 SPEC_VERSION = "0.3"
-WRITTEN = "<!-- Written by dot-context, and replaced on the next run. -->"
+WRITTEN = "<!-- Written by open-knowledge, and replaced on the next run. -->"
+WRITTEN_BEFORE = "<!-- Written by dot-context, and replaced on the next run. -->"
 GUIDE = "recursive-research/README.md"  # in the context folder, if the recursive-research plugin wrote it
 MAX_SAME = 20
 MAX_NAMES = 6
@@ -41,7 +42,7 @@ def concept(file):
 
 
 def is_ours(text):
-    return WRITTEN in text
+    return WRITTEN in text or WRITTEN_BEFORE in text
 
 
 def index(folder, source):
@@ -138,4 +139,4 @@ def _time(stamp=None):
 
 
 def _actor():
-    return f"dot-context/{VERSION}"
+    return f"open-knowledge/{VERSION}"

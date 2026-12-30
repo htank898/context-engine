@@ -5,7 +5,7 @@ A `.claude` folder that keeps a project's context current and readable for Claud
 | Part | What it does by itself |
 | --- | --- |
 | guard | Keeps a hash of every file, says what changed, and blocks skills until you approve them |
-| dot-context | Copies Word, Excel, PowerPoint, PDF and text files into `.context` as Markdown |
+| open-knowledge | Copies Word, Excel, PowerPoint, PDF and text files into `.context` as Markdown |
 | recursive-research | Describes every folder, and redoes only what changed and the folders above it |
 | agent-memory | Reminds Claude of what it learned about you and the project |
 
@@ -49,4 +49,4 @@ Everything is optional. Put it in `.claude/context-engine.json`, or in `~/.claud
 
 ## Update
 
-This copy does not update itself. Replace `.claude/hooks/context-engine` and the five folders in `.claude/skills` with newer ones, and approve them again.
+This copy does not update itself. Replace `.claude/hooks/context-engine` and the four folders in `.claude/skills` with newer ones, and approve them again. If there is a `dot-context` folder in `.claude/skills`, delete it. It is now `open-knowledge`, and carries on with the copies you have.

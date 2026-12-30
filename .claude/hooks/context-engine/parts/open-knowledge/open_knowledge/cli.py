@@ -1,4 +1,4 @@
-"""dot-context: convert every document in a folder into Open Knowledge Format, in a .context folder. Calls no model."""
+"""open-knowledge: convert every document in a folder into Open Knowledge Format, in a .context folder. Calls no model."""
 from __future__ import annotations
 
 import argparse
@@ -217,7 +217,7 @@ def clean(where):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="dot-context", description=__doc__)
+    parser = argparse.ArgumentParser(prog="open-knowledge", description=__doc__)
     parser.add_argument("folder", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="show what a run would cover, and change nothing")

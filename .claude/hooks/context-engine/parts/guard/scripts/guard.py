@@ -5,8 +5,9 @@
   UserPromptExpansion                 the same when you type it, and answers the approve command
   PreToolUse  Read|Grep|Write|Edit    blocks the files you listed in the settings
   PreToolUse  Write|Edit|Bash         asks a person before the approvals or settings are changed
-  SessionStart, Stop, Interrupt       bring the record up to date
-  UserPromptSubmit                    the same, and says what changed since Claude last finished
+  SessionStart, Interrupt             bring the record up to date, and leave what changed for the next message
+  UserPromptSubmit                    the same, and tells you and Claude what changed since Claude last finished
+  Stop                                the same, and tells you what changed during the turn
 
 A skill is checked before it is loaded, so before any command inside it."""
 import fnmatch
@@ -237,17 +238,28 @@ def before_expansion(event, cwd, project):
 
 def keep_record(event, cwd, project):
     rules, kind = settings(project), event["hook_event_name"]
-    found = record.update(project, rules["ignore"], finished=kind != "SessionStart")
-    found = {name: what for name, what in (found or {}).items() if not name.startswith(OTHER_PARTS)}
-    if kind != "UserPromptSubmit" or not found or not rules["report"]:
+    tell = kind in ("UserPromptSubmit", "Stop")  # Claude Code shows nothing that a hook says at Interrupt
+    try:
+        found, late = record.update(project, rules["ignore"], tell=tell)
+    except record.Unfinished:
+        if tell and rules["report"]:
+            print(json.dumps({"systemMessage": f"guard: checking this project took more than {record.SECONDS} seconds, so the check is incomplete. "
+                                               "If files changed, you are told which ones once a check finishes."}))
+        return
+    found = {name: what for name, what in found.items() if not name.startswith(OTHER_PARTS)}
+    if not tell or not found or not rules["report"]:
         return
     lines = []
     for name, what in sorted(found.items()):
         shown = name if name.isprintable() else ascii(name)
         lines.append(f"{what}: {shown}" + (" (needs approval)" if what != "removed" and covered(name, rules["files"]) else ""))
-    text = f"{len(lines)} file(s) in this project changed since Claude last finished.\n{listed(lines)}"
-    print(json.dumps({"systemMessage": "guard: " + text, "hookSpecificOutput": {"hookEventName": kind, "additionalContext":
-                      f"guard: {text}\nIf you read any of these before, read them again before relying on them."}}))
+    when = "since the last complete check" if late else "during this turn" if kind == "Stop" else "since Claude last finished"
+    text = f"guard: {len(lines)} file(s) in this project changed {when}.\n{listed(lines)}"
+    answer = {"systemMessage": text}
+    if kind == "UserPromptSubmit":  # at Stop, this would make Claude go on
+        answer["hookSpecificOutput"] = {"hookEventName": kind, "additionalContext":
+                                        text + "\nIf you read any of these before, read them again before relying on them."}
+    print(json.dumps(answer))
 
 
 def main():

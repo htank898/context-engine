@@ -14,7 +14,7 @@ from pathlib import Path
 from . import documents, files, tree
 
 OWN_SESSION = "RECURSIVE_RESEARCH_SESSION"  # set in the sessions this tool starts, so that they never start a run
-COPY_SECONDS = 90  # how long to wait for dot-context to convert a new document
+COPY_SECONDS = 90  # how long to wait for open-knowledge to convert a new document
 GUARD_SECONDS = 5  # how long to wait for guard to finish looking
 BUNDLE_SECONDS = 120  # in the context-engine bundle guard looks first, and documents are converted before this starts
 
@@ -118,7 +118,7 @@ def _guard(root, started):
 
 
 def _wait_for_copies(root, started):
-    """The dot-context plugin converts documents at the same moments. Give it time to finish with new ones."""
+    """The open-knowledge plugin converts documents at the same moments. Give it time to finish with new ones."""
     context = documents.context(root)
     if not context or not any(f.note == documents.NO_COPY and f.path.relative_to(context.root).as_posix() not in
                               context.unreadable for folder in tree.walk(tree.scan(root)) for f in folder.files):

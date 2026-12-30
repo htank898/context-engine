@@ -14,7 +14,7 @@ It needs Python 3.9 or later and a signed-in `claude` command. There is nothing 
 ## Document a folder
 
 1. Run it with `--plan` first. This changes nothing. Tell the user how many folders it covers, since each is a Claude session on their account, and which files it takes for secrets.
-2. If it says that documents have no Markdown copy, their contents will be missing from the READMEs. Offer to run the `dot-context` skill on the folder first. If that plugin is not installed, it is at https://github.com/htank898/context-engineering-tools.
+2. If it says that documents have no Markdown copy, their contents will be missing from the READMEs. Offer to run the `open-knowledge` skill on the folder first. If that plugin is not installed, it is at https://github.com/htank898/context-engineering-tools.
 3. If it says that an app uploads the folder, everyone who shares the folder will get the READMEs. Ask before adding `--allow-synced`.
 4. If something should be left out, list it in a `.recursive-researchignore` file at the top of the folder, one name or path pattern per line.
 5. If the user has not already asked for the run itself, get their go-ahead. It writes a file in every folder, and sends text from the files to Claude.

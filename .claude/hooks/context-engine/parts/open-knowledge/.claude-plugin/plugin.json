@@ -1,9 +1,9 @@
 {
-  "name": "dot-context",
-  "version": "0.1.0",
+  "name": "open-knowledge",
+  "version": "0.2.0",
   "description": "Converts every document in a folder into Open Knowledge Format, in a .context folder that hooks keep current and structured correctly",
   "license": "MIT",
-  "homepage": "https://github.com/htank898/context-engineering-tools/tree/main/context-engine/parts/dot-context",
+  "homepage": "https://github.com/htank898/context-engineering-tools/tree/main/context-engine/parts/open-knowledge",
   "repository": "https://github.com/htank898/context-engineering-tools",
   "author": {
     "name": "Harrison"

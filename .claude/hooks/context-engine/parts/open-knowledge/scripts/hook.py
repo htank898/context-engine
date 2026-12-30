@@ -11,7 +11,7 @@ from pathlib import Path
 PLUGIN = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PLUGIN))
 
-from dot_context import convert, files, layout, okf, tree
+from open_knowledge import convert, files, layout, okf, tree
 
 SYNC_SECONDS = 100
 FIRST_SECONDS = 570  # the first time, the packages are installed and every document is new
@@ -35,7 +35,7 @@ def main():
     tool = event["tool_name"]
     if tool in ("Write", "Edit", "NotebookEdit"):
         if inside and not is_others(where, path):
-            return deny(f"{where.out} is written by dot-context, and changes there are lost. "
+            return deny(f"{where.out} is written by open-knowledge, and changes there are lost. "
                         f"Change the original in {where.root} instead. The copy follows by itself.")
         return None
     return read_copy(cwd, where, path) if inside else read_original(where, path, given)
@@ -68,11 +68,11 @@ def start(cwd):
     if not done:
         note = (f"The conversion failed just now ({why}), so new files can be missing. Tell the user before you rely on "
                 "it. Each document is still checked when you read its copy.")
-        answer["systemMessage"] = f"dot-context could not convert the documents in {where.root}: {why}"
+        answer["systemMessage"] = f"open-knowledge could not convert the documents in {where.root}: {why}"
         if not where.state.is_dir():
             return answer
     elif first:
-        answer["systemMessage"] = (f"dot-context converted the documents in {where.root} to Markdown, in {where.out}. "
+        answer["systemMessage"] = (f"open-knowledge converted the documents in {where.root} to Markdown, in {where.out}. "
                                    "To stop that here, put a line with * in a .contextignore file.")
     found = strays(where)
     accept(where, found)
@@ -132,7 +132,7 @@ def stop(cwd, again):
     listed = "\n".join(f"- {name}" for name in new)
     if again:
         accept(where, found)  # asked once already, so leave it to the person
-        return {"systemMessage": f"dot-context: these files do not belong in {where.out}:\n{listed}"}
+        return {"systemMessage": f"open-knowledge: these files do not belong in {where.out}:\n{listed}"}
     return {"decision": "block", "reason": (
         f"These files do not belong in {where.out}, which holds only an index.md per folder and the Markdown copy of "
         f"each document in {where.root}:\n{listed}\nIf you made them in this session, move them to where they belong in "
@@ -202,7 +202,7 @@ def read_copy(cwd, where, path):
             return deny(f"The original of {path.name} is gone, so this copy is out of date.")
         if not refresh(where, file):
             return deny(f"{file.path} has changed, and its copy could not be brought up to date. "
-                        "Read the original, or run dot-context to see why.")
+                        "Read the original, or run open-knowledge to see why.")
     project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or cwd).resolve()
     same = project == where.root or where.root in project.parents or project in where.root.parents
     return allow() if same else None
@@ -239,7 +239,7 @@ def attempt(where, *args, timeout):
 
 def allow():
     return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow",
-                                   "permissionDecisionReason": "Markdown copy made by dot-context"}}
+                                   "permissionDecisionReason": "Markdown copy made by open-knowledge"}}
 
 
 def deny(reason):

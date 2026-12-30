@@ -19,6 +19,10 @@ ONLINE_ONLY = 0x400000 | 0x1000  # Windows: reading the file would download it
 DATALESS = 0x40000000  # the same on a Mac
 
 
+class Unfinished(Exception):
+    """The project was not looked through in time. What was hashed so far is kept, and what changed is told later."""
+
+
 def path_for(project):
     key = hashlib.sha256(os.path.realpath(project).encode("utf-8", "surrogateescape")).hexdigest()[:16]
     return skills.config() / "guard/projects" / f"{key}.json"
@@ -83,12 +87,14 @@ def walk(project, ignore):
                 yield os.path.join(folder, name)
 
 
-def update(project, ignore=(), finished=False):
-    """Look through the project and save what changed. Returns what changed since this was last told or Claude last finished,
-    as {path: "added", "changed" or "removed"}, or None if there is nothing to compare with yet."""
+def update(project, ignore=(), tell=False):
+    """Look through the project and save what changed.
+
+    Returns {path: "added", "changed" or "removed"} since the last time with tell, and whether a check failed to finish
+    since then. With tell, the next time starts from here. There is nothing to compare with the first time."""
     project = pathlib.Path(os.path.realpath(project))
     if project in (pathlib.Path.home().resolve(), *pathlib.Path.home().resolve().parents):
-        return None
+        return {}, False
     with locked(project):
         state = load(project)
         old, waiting = state["files"], state.pop("waiting", {})
@@ -96,11 +102,11 @@ def update(project, ignore=(), finished=False):
         files, news = {}, False
         for path in walk(project, LEFT_OUT | set(ignore)):
             if time.monotonic() > end:
-                save(path_for(project), {**state, "waiting": {**waiting, **files}})
-                return None
+                save(path_for(project), {**state, "waiting": {**waiting, **files}, "late": state.get("late", False) or tell})
+                raise Unfinished
             name = os.path.relpath(path, project).replace(os.sep, "/")
             try:
-                found = look(path, old.get(name) or waiting.get(name))
+                found = look(path, waiting.get(name) or old.get(name))
             except FileNotFoundError:  # gone since it was listed
                 continue
             if found is None:
@@ -114,11 +120,11 @@ def update(project, ignore=(), finished=False):
         if news or gone or not state["revision"]:
             state["revision"] = revision
         state.update(files=files, updated=time.time())
-        told = state.get("told")
-        if finished or told is None:
-            state["told"] = state["revision"]
+        told, late = state.get("told"), state.get("late", False)
+        if tell or told is None:
+            state.update(told=state["revision"], late=False)
         save(path_for(project), state)
-        return None if told is None else since(state, told)
+        return ({} if told is None else since(state, told)), late
 
 
 def since(state, revision):

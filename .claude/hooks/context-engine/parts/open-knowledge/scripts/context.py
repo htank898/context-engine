@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The dot-context command. Needs only Python: the first run puts its packages in a folder of their own.
+"""The open-knowledge command. Needs only Python: the first run puts its packages in a folder of their own.
 
     python3 context.py FOLDER      see --help for the rest"""
 import hashlib
@@ -22,7 +22,7 @@ def main(args):
             return subprocess.run(command, check=False).returncode
         os.execv(command[0], command)
     sys.path.insert(0, str(PLUGIN))
-    from dot_context import cli
+    from open_knowledge import cli
     return cli.main(args)
 
 

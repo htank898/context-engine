@@ -29,7 +29,7 @@ def write(path, text):
     if os.path.realpath(path.parent) != str(path.parent):
         raise OSError(f"{path.parent} leads somewhere else through a link, so nothing was written there")
     mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
-    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=".dot-context-")
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=".open-knowledge-")
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(text.encode("utf-8", "surrogateescape"))
