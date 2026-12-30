@@ -14,7 +14,7 @@ A `.claude` folder that keeps a project's context current and readable for Claud
 You need Claude Code 2.1.295 or later, signed in, and Python 3.10 or later as `python3`, on macOS or Linux. Without `python3`, the hooks block most of what Claude does.
 
 1. Choose **Use this template** on GitHub and clone the result. Or copy `.claude` into your project. If it has a `.claude/settings.json` already, add what is under `"hooks"` and `"permissions"` here to it.
-2. Open the folder in Claude Code and type `/approve all`. Skills are blocked until you do, including the ones in here and the ones you already have.
+2. Open the folder in Claude Code and type `/guard all approve`. Skills are blocked until you do, including the ones in here and the ones you already have.
 3. Add your files, in any layout. The first session with documents downloads about 250 MB of packages that read them, once per computer.
 4. To have the folders described, ask Claude to run recursive-research on the project. That sends text from your files to Claude and uses your account, so the first run is yours to start. After that it stays up to date by itself.
 
@@ -43,10 +43,10 @@ Everything is optional. Put it in `.claude/context-engine.json`, or in `~/.claud
       "recursive-research": { "model": "haiku", "auto": true }
     }
 
-`off` turns parts off, and `files` lists files that also need your approval. guard can be turned off only in the file in your home folder, so that a project you download can't do it. To leave documents out of `.context`, list them in a `.contextignore` file.
+`off` turns parts off, and `files` lists files that also need your approval. To put a folder on guard, type `/guard` and its name. Add `approve` or `deny` to decide about it, and `/unguard` takes it off again. guard can be turned off only in the file in your home folder, so that a project you download can't do it. To leave documents out of `.context`, list them in a `.contextignore` file.
 
 [More about each part](https://github.com/htank898/context-engineering-tools/tree/main/context-engine)
 
 ## Update
 
-This copy does not update itself. Replace `.claude/hooks/context-engine` and the four folders in `.claude/skills` with newer ones, and approve them again. If there is a `dot-context` folder in `.claude/skills`, delete it. It is now `open-knowledge`, and carries on with the copies you have.
+This copy does not update itself. Replace `.claude/hooks/context-engine` and the six folders in `.claude/skills` with newer ones, and approve them again. If there is a `dot-context` folder in `.claude/skills`, delete it. It is now `open-knowledge`, and carries on with the copies you have.
